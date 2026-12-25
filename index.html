@@ -416,6 +416,7 @@ function encodeGame(st,actor=netPlayerId){
   return{...state,fen:fen(st),turn:st.w?'w':'b',ply:state.moves.length,actor};
 }
 function decodeGame(game){
+  if(game)game={...game,moves:game.moves||[],last:game.last||[]};
   if(!game||typeof game.b!=='string'||!/^[prnbqkPRNBQK.]{64}$/.test(game.b)||typeof game.w!=='boolean')return null;
   if(!Array.isArray(game.moves)||!game.moves.every(m=>typeof m==='string')||!Array.isArray(game.last)||!game.last.every(i=>Number.isInteger(i)&&i>=0&&i<64))return null;
   return{b:[...game.b],w:game.w,c:typeof game.c==='string'?game.c:'',ep:Number.isInteger(game.ep)?game.ep:-1,
@@ -489,7 +490,7 @@ async function joinOnlineRoom(){
     let role=null;
     const result=await api.runTransaction(ref,current=>{
       role=null;
-      if(!current)return;
+      if(current===null)return current;
       const players={...(current.players||{})};
       if(players.white===netPlayerId)role='white';
       else if(players.black===netPlayerId)role='black';
@@ -509,7 +510,8 @@ async function persistOnlineMove(previousPly){
   netPending=true;updateNetworkUi();$('net').textContent='Yurish sinxronlanmoqda…';
   try{
     const result=await api.runTransaction(ref,current=>{
-      if(!current||current.players?.[role]!==netPlayerId||current.game?.ply!==previousPly||current.game?.turn!==currentTurn)return;
+      if(current===null)return current;
+      if(current.players?.[role]!==netPlayerId||current.game?.ply!==previousPly||current.game?.turn!==currentTurn)return;
       current.game=payload;current.fen=payload.fen;current.turn=payload.turn;current.updatedAt=Date.now();return current;
     },{applyLocally:false});
     if(!result.committed){
@@ -530,7 +532,8 @@ async function leaveOnlineRoom(){
     if(active&&ref&&role){
       const api=netSdk;
       await api.runTransaction(ref,current=>{
-        if(!current||current.players?.[role]!==netPlayerId)return;
+        if(current===null)return current;
+        if(current.players?.[role]!==netPlayerId)return;
         const players={...(current.players||{})};delete players[role];current.players=players;return current;
       },{applyLocally:false});
     }
