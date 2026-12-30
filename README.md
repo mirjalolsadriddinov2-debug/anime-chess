@@ -1,14 +1,17 @@
-# Anime Chess — Fire & Ice Edition
+# Anime Chess — Qirolliklar jangi
 
-Brauzerda ishlaydigan **Anime Chess** veb-o‘yini. Loyiha Fire Clan figura portretlari, split Ice & Lava jang maydoni foni hamda juftlangan olov va muz VFX sprite’lari asosida qurilgan.
+Brauzerda o‘ynaladigan bepul anime uslubidagi shaxmat.
 
-## Jonli havola
-- **GitHub Pages:** https://mirjalolsadriddinov2-debug.github.io/anime-chess/
+**O‘ynash:** https://mirjalolsadriddinov2-debug.github.io/anime-chess/
 
-## Rejalashtirilgan yaxshilanishlar
-- Doska chetlariga rank (`1–8`) va file (`a–h`) koordinatalarini qo‘shish.
-- Undo / Stockfish tahlili va rokirovka shartlarini buzmaydigan testlar yozish.
-- Hard darajada UI qotib qolmasligi uchun hisoblashni Worker’ga ajratish.
+## Imkoniyatlar
 
-## Muallif
-**Sadriddinov Mirjalol** — TATU Kiberxavfsizlik fakulteti talabasi.
+- **6 qirollik:** Olov → Muz → Botqoq → Suv → Misr → Kosmos. Har bir g‘alaba keyingi, kuchliroq botni ochadi.
+- **Onlayn o‘yin:** xona kodi, taklif havolasi yoki tasodifiy raqib.
+- **Shop:** g‘alabalardan yig‘ilgan tangaga doska, oltin ramka va ovoz paketlari.
+- **Qulayliklar:** oldindan yurish, dona ustunligi (+N), tahlil va yurishni qaytarish.
+- **Ilova sifatida o‘rnatish:** botga qarshi internetsiz ham o‘ynaladi.
+
+## Texnologiyalar
+
+HTML, CSS, JavaScript, Firebase Realtime Database.
