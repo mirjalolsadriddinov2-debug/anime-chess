@@ -779,7 +779,7 @@ body{padding-bottom:76px}
 #ac-nav button{font-size:.75rem}
 #ac-awards{width:min(92%,400px);background:#101c22;color:#e3ecef;border-radius:14px}
 </style>
-<script>const AS={"space": "i-41b6208e.jpg", "spacefx": "i-2dcad054.webp", "swamp": "i-a724edce.jpg", "swampfx": "i-6b45d9c2.webp", "egypt": "i-f0aff0bd.jpg", "egyptfx": "i-a9d01ab3.webp", "water": "i-09e814be.jpg", "waterfx": "i-8aea8de6.webp"};</script>
+<script>const AS={"fire": "i-4c063ef5.jpg", "ice": "i-e188cb32.jpg", "space": "i-41b6208e.jpg", "spacefx": "i-2dcad054.webp", "swamp": "i-a724edce.jpg", "swampfx": "i-6b45d9c2.webp", "egypt": "i-f0aff0bd.jpg", "egyptfx": "i-a9d01ab3.webp", "water": "i-09e814be.jpg", "waterfx": "i-8aea8de6.webp"};</script>
 <script>const CLAN={"ice": {"k": "i-0bbf7088.webp", "q": "i-476adf27.webp", "r": "i-f354ce20.webp", "b": "i-9fc0118a.webp", "n": "i-81ae4545.webp", "p": "i-fdc526cf.webp"}, "space": {"k": "i-dec2f00c.webp", "q": "i-c0f95835.webp", "r": "i-db3d3ddb.webp", "b": "i-e04a5c20.webp", "n": "i-c054173c.webp", "p": "i-16eab73b.webp"}, "swamp": {"k": "i-60b7a22c.webp", "q": "i-a6f40b63.webp", "r": "i-1ce7ede7.webp", "b": "i-324dc07d.webp", "n": "i-23366153.webp", "p": "i-ae13dcf3.webp"}, "egypt": {"k": "i-4ae19ea3.webp", "q": "i-39a8146f.webp", "r": "i-a92bec44.webp", "b": "i-3afb6a10.webp", "n": "i-34c72ae5.webp", "p": "i-41a46c47.webp"}, "water": {"k": "i-7c6bbab1.webp", "q": "i-056e7326.webp", "r": "i-a2c955e5.webp", "b": "i-b6b0edc8.webp", "n": "i-01a06c41.webp", "p": "i-c36f83f5.webp"}};</script>
 <div id="ac-hero">
 <div class="ac-row"><div><b>Siz</b> · <span id="ac-title"></span></div><div><span id="ac-coins"></span> 🪙</div></div>
@@ -804,18 +804,18 @@ const title=()=>TITLES[equipped('equippedTitle')]?equipped('equippedTitle'):'Sho
 const looks={w:null,b:null};
 const art={};
 function loadArt(t){
-  if(t in art||t==='fire'||t==='ice')return;art[t]='';
+  if(t in art)return;art[t]='';
   const i=new Image();i.onload=()=>{art[t]=`url("${i.getAttribute('src')}")`;paint()};i.onerror=()=>{};i.src=AS[t];
 }
 function paint(){
   const online=netActive,my=netRole==='black'?'b':'w';
   let w,b,room;
   if(online){w=looks.w?.theme||(my==='w'?mine():'fire');b=looks.b?.theme||(my==='b'?mine():'ice');room=w}
-  else{const white=$('side').value==='w';w=white?mine():foe();b=white?foe():mine();room=mine()}
+  else{const white=$('side').value==='w';w=white?mine():foe();b=white?foe():mine();room=foe()}
   window.sideRealm={w,b};if(!R[w])w='fire';if(!R[b])b='ice';if(!R[room])room='fire';
   loadArt(room);
   document.body.dataset.theme=room;
-  const el=$('board');el.dataset.clan='1';if(room==='fire')delete el.dataset.realm;else el.dataset.realm=room;
+  const el=$('board');el.dataset.clan='1';el.dataset.realm=room;
   for(const[k,v]of Object.entries({'--wf':`hue-rotate(${R[w][1]})`,'--bf':`hue-rotate(${R[b][1]})`,'--wc':R[w][2],'--bc':R[b][2],'--art':art[room]||'linear-gradient(#0000,#0000)'}))el.style.setProperty(k,v);
   el.classList.toggle('skin-gold',equipped('equippedSkin')==='gold');
   crown();
@@ -1148,9 +1148,6 @@ try{if(location.search)history.replaceState(null,'',location.pathname)}catch(e){
 })();
 </script>
 <style>
-#board.shop-space::before{background:linear-gradient(160deg,#171a38,#2b2150)}
-#board.shop-swamp::before{background:#24301f}
-#board.shop-water::before{background:linear-gradient(160deg,#14607f,#0e4866)}
 #board[data-clan] .sq img{filter:var(--wf,none) drop-shadow(0 2px 2px #000a)}
 #board[data-clan] .sq.b img{filter:var(--bf,none) drop-shadow(0 2px 2px #000a)}
 #board[data-clan] .sq.own img{filter:drop-shadow(0 2px 2px #000a)}
@@ -1191,6 +1188,73 @@ window.click=i=>{
 draw();
 })();
 </script>
+<style>#board .sq[data-q]::after{content:attr(data-q);position:absolute;top:0;right:0;z-index:5;background:var(--qc);color:#fff;font:800 12px sans-serif;padding:1px 4px;border-radius:8px}#board .sq{position:relative}</style>
+<script>
+(()=>{
+const BOT=[[1,300,.15],[2,700,.05],[3,1200,0],[4,2200,0],[5,3500,0],[6,5500,0]];
+const val=p=>V[p.toLowerCase()]||0;
+const ev=st=>{let v=0;st.b.forEach((p,i)=>{const t=p.toLowerCase();if(p==='.'||t==='k'||t==='r')return;
+  const r=i>>3,f=i&7,c=6-Math.abs(3.5-r)-Math.abs(3.5-f),a=t==='p'?(white(p)?6-r:r-1)*5:0;
+  v+=(white(p)?1:-1)*(c*(t==='q'?1:4)+a)});return score(st)+(st.w?v:-v)};
+let end=0;
+const order=(st,ms)=>ms.sort((x,y)=>(val(st.b[y.to])*10-val(st.b[y.from])*(st.b[y.to]!=='.'))-(val(st.b[x.to])*10-val(st.b[x.from])*(st.b[x.to]!=='.')));
+const quiet=(st,a,z,n)=>{let v=ev(st);if(v>=z||!n)return v;if(v>a)a=v;
+  for(const m of order(st,legal(st).filter(m=>st.b[m.to]!=='.'))){v=-quiet(apply(st,m),-z,-a,n-1);if(v>=z)return v;if(v>a)a=v}return a};
+const deep=(st,d,a,z)=>{if(end&&performance.now()>end)throw 0;if(!d)return quiet(st,a,z,4);
+  const ms=legal(st);if(!ms.length)return inCheck(st,st.w)?-100000-d:0;
+  for(const m of order(st,ms)){const v=-deep(apply(st,m),d-1,-z,-a);if(v>=z)return v;if(v>a)a=v}return a};
+let busy=null;
+window.aiMove=async()=>{
+  if(netActive||!aiTurn()||busy===s)return;
+  const at=busy=s,[max,ms_,rnd]=BOT[Math.min(store.get('stage',0),store.get('progress',0),5)];
+  let ms=order(at,legal(at).sort(()=>Math.random()-.5)),pick=ms[0];const t0=performance.now();
+  $('status').textContent+=' — bot o‘ylayapti…';
+  if(Math.random()<rnd)pick=ms[Math.random()*ms.length|0];
+  else for(let d=0;d<max;d++){
+    let best=-1e9,bm=null,done=true;
+    for(const m of ms){
+      await new Promise(r=>setTimeout(r));
+      if(s!==at)return;
+      end=d?t0+ms_:0;
+      try{const v=-deep(apply(at,m),d,-1e9,-best);if(v>best){best=v;bm=m}}catch(e){done=false}
+      end=0;if(!done)break;
+    }
+    if(bm){pick=bm;ms=[bm,...ms.filter(m=>m!==bm)]}
+    if(!done||best>90000)break;
+  }
+  await new Promise(r=>setTimeout(r,Math.max(0,700-(performance.now()-t0))));
+  busy=null;if(s===at&&!result())play(pick,'q');
+};
+// yurish bahosi
+const marks={},C={'‼':'#14b8a6','!':'#3b82f6','?':'#f59e0b','??':'#dc2626'};
+let lastMark=null;
+const rate=(before,m,n)=>{
+  const list=legal(before);if(list.length<2)return;
+  let best=-1e9,second=-1e9,mine=null;
+  for(const x of list){const v=-deep(apply(before,x),1,-1e9,1e9);if(v>best){second=best;best=v}else if(v>second)second=v;
+    if(x.from===m.from&&x.to===m.to)mine=v}
+  const after=apply(before,m),loss=best-mine;
+  const sac=val(before.b[m.from])-val(before.b[m.to]==='.'?'':before.b[m.to])>=200&&legal(after).some(x=>x.to===m.to);
+  const q=loss>=250&&mine<300?'??':loss>=120&&mine<300?'?':loss<=20&&sac&&mine>-50?'‼':loss===0&&best-second>=150&&before.b[m.to]==='.'?'!':null;
+  if(q){marks[n]=q;lastMark={q,to:m.to,n};draw()}
+};
+const oldPlay=window.play;
+window.play=(m,pr)=>{const before=s,n=s.moves.length;delete marks[n];oldPlay(m,pr);setTimeout(()=>rate(before,m,n),60)};
+const oldDraw=window.draw;
+window.draw=()=>{oldDraw();
+  for(const k in marks)if(k>=s.moves.length){delete marks[k];lastMark=null}
+  const items=$('moves').children;
+  for(const k in marks){const li=items[k>>1];if(li)li.append(` ${k%2?'⚫':'⚪'}${marks[k]}`)}
+  if(lastMark&&lastMark.n===s.moves.length-1){const e=$('board').children[me()?lastMark.to:63-lastMark.to];
+    if(e){e.dataset.q=lastMark.q;e.style.setProperty('--qc',C[lastMark.q])}}
+};
+})();
+</script>
+<script>
+for(const t of ['space','swamp','egypt','water'])document.head.append(Object.assign(document.createElement('style'),{textContent:`html #board.shop-${t}::before{background:url("${new URL(AS[t],location.href).href}") center/cover}`}));
+</script>
+<style>#board[data-realm=fire] .sq:not(.d,.sel,.chk,.last,.to){background-color:#ffd9b055}#board[data-realm=ice] .sq.d:not(.sel,.chk,.last,.to){background-color:#0b3c5c77}</style>
+<style>#board[data-realm=fire]{--frame:#ff6a1a;--fb:linear-gradient(#2b2b31,#2b2b31)}</style>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
