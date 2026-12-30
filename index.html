@@ -695,7 +695,7 @@ reset();
 const mem={};
 const store={get(k,d){if(k in mem)return mem[k];try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function equipped(k){return store.get(k,'')}
-const ITEMS=[['space','Kosmos doskasi',50,'equippedTheme'],['swamp','Botqoq doskasi',40,'equippedTheme'],['egypt','Misr doskasi',60,'equippedTheme'],['water','Suv doskasi',40,'equippedTheme'],['gold','Oltin dona ramkasi',80,'equippedSkin'],['deep','Chuqur ovoz paketi',30,'equippedSoundPack'],['crystal','Billur ovoz paketi',30,'equippedSoundPack']];
+const ITEMS=[['space','Kosmos klani',50,'equippedTheme'],['swamp','Botqoq klani',40,'equippedTheme'],['egypt','Misr klani',60,'equippedTheme'],['water','Suv klani',40,'equippedTheme'],['gold','Oltin dona ramkasi',80,'equippedSkin'],['deep','Chuqur ovoz paketi',30,'equippedSoundPack'],['crystal','Billur ovoz paketi',30,'equippedSoundPack']];
 function applyShop(){
   const b=$('board'),t=equipped('equippedTheme'),k=equipped('equippedSkin');
   for(const[id,,,slot]of ITEMS){b.classList.toggle('shop-'+id,slot==='equippedTheme'&&t===id);b.classList.toggle('skin-'+id,slot==='equippedSkin'&&k===id)}
@@ -818,6 +818,7 @@ function paint(){
   const el=$('board');el.dataset.clan='1';el.dataset.realm=room;
   for(const[k,v]of Object.entries({'--wf':`hue-rotate(${R[w][1]})`,'--bf':`hue-rotate(${R[b][1]})`,'--wc':R[w][2],'--bc':R[b][2],'--art':art[room]||'linear-gradient(#0000,#0000)'}))el.style.setProperty(k,v);
   el.classList.toggle('skin-gold',equipped('equippedSkin')==='gold');
+  for(const t of ['space','swamp','egypt','water'])el.classList.remove('shop-'+t);
   crown();
 }
 window.applyShop=paint;
@@ -1121,7 +1122,7 @@ body .tools.play{grid-template-columns:repeat(3,56px);justify-content:center;gap
 <script>
 (()=>{
 const set=document.createElement('div');set.id='ac-set';set.hidden=true;
-set.innerHTML='<button id="ac-back">▶ Doskaga qaytish</button><div class="tools"></div>';
+set.innerHTML='<button id="ac-back">▶ Doskaga qaytish</button><p style="text-align:center;opacity:.6">Versiya 13</p><div class="tools"></div>';
 document.body.append(set);
 const play=document.querySelector('.tools:not(#ac-set .tools)');play.classList.add('play');
 set.lastChild.append($('arrow'),$('wipe'),$('sound'),$('music'),$('analyze'));
@@ -1255,6 +1256,10 @@ for(const t of ['space','swamp','egypt','water'])document.head.append(Object.ass
 </script>
 <style>#board[data-realm=fire] .sq:not(.d,.sel,.chk,.last,.to){background-color:#ffd9b055}#board[data-realm=ice] .sq.d:not(.sel,.chk,.last,.to){background-color:#0b3c5c77}</style>
 <style>#board[data-realm=fire]{--frame:#ff6a1a;--fb:linear-gradient(#2b2b31,#2b2b31)}</style>
+<script>
+(()=>{const sync=()=>{for(const t of ['space','swamp','egypt','water']){const on=false;if($('board').classList.contains('shop-'+t)!==on)$('board').classList.toggle('shop-'+t,on)}};
+new MutationObserver(sync).observe($('board'),{attributes:true,attributeFilter:['class']});sync()})();
+</script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
