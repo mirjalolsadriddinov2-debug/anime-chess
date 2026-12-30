@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anime Chess — Olov va muz shaxmati (Fire &amp; Ice)</title>
-<meta name="description" content="Anime Chess: olov va muz klanlari jangi. Kompyuterga qarshi yoki do‘st bilan onlayn o‘ynaladigan bepul shaxmat.">
+<title>Anime Chess — Qirolliklar jangi shaxmati</title>
+<meta name="description" content="Anime Chess: anime qirolliklari jangi. Kompyuterga qarshi yoki do‘st bilan onlayn o‘ynaladigan bepul shaxmat.">
 <link rel="canonical" href="https://mirjalolsadriddinov2-debug.github.io/anime-chess/">
-<meta property="og:title" content="Anime Chess — Olov va muz shaxmati (Fire &amp; Ice)">
-<meta property="og:description" content="Anime Chess: olov va muz klanlari jangi. Kompyuterga qarshi yoki do‘st bilan onlayn o‘ynaladigan bepul shaxmat.">
+<meta property="og:title" content="Anime Chess — Qirolliklar jangi shaxmati">
+<meta property="og:description" content="Anime Chess: anime qirolliklari jangi. Kompyuterga qarshi yoki do‘st bilan onlayn o‘ynaladigan bepul shaxmat.">
 <meta property="og:url" content="https://mirjalolsadriddinov2-debug.github.io/anime-chess/">
 <meta property="og:type" content="website">
-<script src="sounds.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Anime Chess", "alternateName": "Olov va muz shaxmati", "url": "https://mirjalolsadriddinov2-debug.github.io/anime-chess/", "inLanguage": "uz", "gamePlatform": "Web browser", "playMode": ["SinglePlayer", "MultiPlayer"], "description": "Anime Chess: olov va muz klanlari jangi. Kompyuterga qarshi yoki do‘st bilan onlayn o‘ynaladigan bepul shaxmat."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Anime Chess", "alternateName": "Qirolliklar jangi", "url": "https://mirjalolsadriddinov2-debug.github.io/anime-chess/", "inLanguage": "uz", "gamePlatform": "Web browser", "playMode": ["SinglePlayer", "MultiPlayer"], "description": "Anime Chess: anime qirolliklari jangi. Kompyuterga qarshi yoki do‘st bilan onlayn o‘ynaladigan bepul shaxmat."}</script>
 <!-- GA4: G-XXXXXXXXXX o‘rniga o‘z Measurement ID'ingizni yozing -->
+<script src="sounds.js"></script>
 <script>
 const GA_ID='G-XXXXXXXXXX';
 if(GA_ID!=='G-XXXXXXXXXX'){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.append(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID)}
@@ -93,13 +93,17 @@ details{margin-top:8px}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta property="og:title" content="Anime Chess">
-<meta property="og:image" content="https://mirjalolsadriddinov2-debug.github.io/anime-chess/icon-512.png">
+<meta property="og:site_name" content="Anime Chess">
+<meta property="og:image" content="https://mirjalolsadriddinov2-debug.github.io/anime-chess/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Anime Chess","url":"https://mirjalolsadriddinov2-debug.github.io/anime-chess/"}</script>
 </head>
 <body>
 <main>
 <h1>Anime Chess</h1>
-<p class="intro">Olov va muz shaxmati (Fire &amp; Ice): anime qahramonlari bilan botga qarshi yoki do‘stingiz bilan onlayn o‘ynang.</p>
+<p class="intro">Anime qirolliklari shaxmati: anime qahramonlari bilan botga qarshi yoki do‘stingiz bilan onlayn o‘ynang.</p>
 <div class="topbar"><span id="online" hidden></span><button id="shopBtn">Shop · <b id="coins">0</b> 🪙</button></div>
 <dialog id="shop"><h2>Shop</h2><p id="shopMsg">Botni yutsangiz tanga olasiz.</p><div id="items"></div><button id="shopClose">Yopish</button></dialog>
 <p id="status" aria-live="polite"></p>
@@ -124,7 +128,7 @@ details{margin-top:8px}
 <label>Vaqt<select id="time" aria-label="Vaqt"><option value="0">Vaqtsiz</option><option value="180">3 daqiqa</option><option value="300">5 daqiqa</option><option value="600" selected>10 daqiqa</option></select></label>
 <label>Piyoda aylanishi<select id="promo" aria-label="Piyoda aylanadigan dona"><option value="q">Farzin</option><option value="r">Rux</option><option value="b">Fil</option><option value="n">Ot</option></select></label>
 <label>Doska<select id="theme" aria-label="Doska"><option value="#d5e0e3,#4f7a86,map">Muz va lava</option><option value="#d5e0e3,#4f7a86">dengiz</option><option value="#efd9b5,#9a6a45">yog‘och</option><option value="#eeeed2,#5f8f4e">yashil</option><option value="#e6e0f0,#7b639c">binafsha</option><option value="#e0e0e0,#777777">kulrang</option></select></label>
-<label>Donalar<select id="pieces" aria-label="Donalar"><option value="anime">Olov va muz klani</option><option value="">klassik</option><option value="gold">oltin va qora</option><option value="duel">qizil va ko‘k</option><option value="outline">konturli</option></select></label>
+<label>Donalar<select id="pieces" aria-label="Donalar"><option value="anime">Anime qirolliklari</option><option value="">klassik</option><option value="gold">oltin va qora</option><option value="duel">qizil va ko‘k</option><option value="outline">konturli</option></select></label>
 </div>
 </details>
 <details>
@@ -779,7 +783,7 @@ body{padding-bottom:76px}
 <script>const CLAN={"ice": {"k": "i-0bbf7088.webp", "q": "i-476adf27.webp", "r": "i-f354ce20.webp", "b": "i-9fc0118a.webp", "n": "i-81ae4545.webp", "p": "i-fdc526cf.webp"}, "space": {"k": "i-dec2f00c.webp", "q": "i-c0f95835.webp", "r": "i-db3d3ddb.webp", "b": "i-e04a5c20.webp", "n": "i-c054173c.webp", "p": "i-16eab73b.webp"}, "swamp": {"k": "i-60b7a22c.webp", "q": "i-a6f40b63.webp", "r": "i-1ce7ede7.webp", "b": "i-324dc07d.webp", "n": "i-23366153.webp", "p": "i-ae13dcf3.webp"}, "egypt": {"k": "i-4ae19ea3.webp", "q": "i-39a8146f.webp", "r": "i-a92bec44.webp", "b": "i-3afb6a10.webp", "n": "i-34c72ae5.webp", "p": "i-41a46c47.webp"}, "water": {"k": "i-7c6bbab1.webp", "q": "i-056e7326.webp", "r": "i-a2c955e5.webp", "b": "i-b6b0edc8.webp", "n": "i-01a06c41.webp", "p": "i-c36f83f5.webp"}};</script>
 <div id="ac-hero">
 <div class="ac-row"><div><b>Siz</b> · <span id="ac-title"></span></div><div><span id="ac-coins"></span> 🪙</div></div>
-<header class="ac-title"><small>ANIME CHESS</small><h2><em>Olov</em> va <i>Muz</i></h2><p>Qirolligingizni tanlang va jangga kiring</p></header>
+<header class="ac-title"><small>ANIME CHESS</small><h2><em>Qirolliklar</em> <i>jangi</i></h2><p>Qirolligingizni tanlang va jangga kiring</p></header>
 <div id="ac-online"></div>
 <div class="ac-row"><div class="ac-king"><img id="ac-k1" alt="Sizning qirolingiz"><div id="ac-n1"></div></div><b>VS</b><div class="ac-king"><img id="ac-k2" alt="Raqib qiroli"><div id="ac-n2"></div></div></div>
 <button id="ac-go" data-go="ai">⚔ Jangni boshlash</button><button id="ac-fx"></button>
@@ -1141,6 +1145,50 @@ document.addEventListener('click',e=>{
 },false);
 open(new URLSearchParams(location.search).has('room'));
 try{if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}
+})();
+</script>
+<style>
+#board.shop-space::before{background:linear-gradient(160deg,#171a38,#2b2150)}
+#board.shop-swamp::before{background:#24301f}
+#board.shop-water::before{background:linear-gradient(160deg,#14607f,#0e4866)}
+#board[data-clan] .sq img{filter:var(--wf,none) drop-shadow(0 2px 2px #000a)}
+#board[data-clan] .sq.b img{filter:var(--bf,none) drop-shadow(0 2px 2px #000a)}
+#board[data-clan] .sq.own img{filter:drop-shadow(0 2px 2px #000a)}
+#board.skin-gold[data-clan] .sq img{filter:drop-shadow(0 0 3px #ffd23f)}
+</style>
+<style>#board .sq img{scale:.86}#board .sq.pm{box-shadow:inset 0 0 0 4px #ff4d4d}</style>
+<script>
+(()=>{
+// ustunlik: +N
+const oldPanels=window.panels;
+window.panels=()=>{oldPanels();
+  let d=0;for(const p of s.b){const v={p:1,n:3,b:3,r:5,q:9}[p.toLowerCase()]||0;d+=white(p)?v:-v}
+  if(d)$((d>0)===me()?'botName':'topName').textContent+=' +'+Math.abs(d);
+};
+// oldindan yurish
+let from0=null,pre=null,len=0;
+const myWhite=()=>netActive?netRole==='white':me();
+const waiting=()=>!result()&&(aiTurn()||(netActive&&s.w!==myWhite()));
+const oldDraw=window.draw,oldClick=window.click;
+window.draw=()=>{oldDraw();
+  if(s.moves.length<len||result())from0=pre=null;
+  len=s.moves.length;
+  if(pre&&!waiting()){
+    const want=pre,at=s;pre=null;
+    setTimeout(()=>{const m=s===at&&!netPending&&legal(s).find(m=>m.from===want.from&&m.to===want.to);if(m)play(m,$('promo').value);else draw()},150);
+  }
+  const cells=$('board').children;
+  for(const i of pre?[pre.from,pre.to]:from0!==null?[from0]:[])cells[me()?i:63-i]?.classList.add('pm');
+};
+window.click=i=>{
+  if($('arrow').getAttribute('aria-pressed')==='true'||!waiting()){from0=null;return oldClick(i)}
+  const p=s.b[i],mine=p!=='.'&&white(p)===myWhite();
+  if(pre){pre=null;from0=mine?i:null}
+  else if(mine)from0=from0===i?null:i;
+  else if(from0!==null){pre={from:from0,to:i};from0=null}
+  draw();
+};
+draw();
 })();
 </script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
